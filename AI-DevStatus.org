@@ -25,8 +25,11 @@ This file is maintained by Claude. Updates are typically triggered by the
 =/bx-status-update= slash command, after major interactions, or before a release.
 
 * Current State
+- 2026-11-26 (from a bisos-pip/b session): every =<name>.here= in this repo is now =<name>.internal=
+  (=.here= is an https-only gTLD in Chrome; bisos-pip/banna AI-WorkPlan.org Stage 4, banna's
+  =tcpPorts.hereFqdn=). Text renamed, not tested here; AI-WorkPlan.org keeps =.here= as history.
   - bisos.pypiserver packages a private Python package index --- pypiserver 2.4.2 and pypi-browser-webapp
-    0.0.12 --- as a hereWeb-collective CBS/CBM, both at http://pypiserver.here (pypi-browser at /, the index
+    0.0.12 --- as a hereWeb-collective CBS/CBM, both at http://pypiserver.internal (pypi-browser at /, the index
     at /simple/). Upload login admin / pypiserver (rawBisos convention, insecure by design). Created
     2026-10-16, the fourth package on the cbm-package-authorship pattern and the first whose programs are
     Python. Installed editable in bisos3. Not committed yet.
@@ -46,7 +49,7 @@ This file is maintained by Claude. Updates are typically triggered by the
     Wants= pypiserver); pypiserver-here-dns.pcs, pypiserver-wvd.pcs, pypiserver-assemble.cs;
     pypiserver-cbs.pcs; cbmProc-pypiserver.spcs; pypiserverAdmin.cs (hostInfo, servicesInfo, indexInfo,
     driftCheck, fullUpdate); quickPypiserver.cs.
-  - Ports (bisos.banna): pypiserver=24013, pypiBrowser=24014, both 127.0.0.1. pypiserver.here ->
+  - Ports (bisos.banna): pypiserver=24013, pypiBrowser=24014, both 127.0.0.1. pypiserver.internal ->
     127.0.22.116 -> nginx :80 -> /simple, /packages, POST / to 24013; everything else to 24014.
   - Account pypiserver uid/gid 506.
 

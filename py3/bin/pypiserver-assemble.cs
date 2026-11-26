@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 
 """ #+begin_org
-* ~[Summary]~ :: A =CmndSvc= for assembling pypiserver.here: the .here dns entry and the nginx vhost of pypiserver and pypi-browser.
+* ~[Summary]~ :: A =CmndSvc= for assembling pypiserver.internal: the .internal dns entry and the nginx vhost of pypiserver and pypi-browser.
 #+end_org """
 
 ####+BEGIN: b:py3:cs:file/dblockControls :classification "cs-mu"
@@ -51,7 +51,7 @@ csInfo['cmndParts'] = 'IcmCmndParts[common] IcmCmndParts[param]'
 * [[elisp:(org-cycle)][| ~Description~ |]] :: [[file:/bisos/git/auth/bxRepos/blee-binders/bisos-core/PyFwrk/bisos-pip/bisos.cs/_nodeBase_/fullUsagePanel-en.org][BISOS CmndSvcs Panel]]   [[elisp:(org-cycle)][| ]]
 
 This is the assemble step of pypiserver-cbs.pcs: after the sbom has installed pypiserver
-and pypi-browser, it registers =pypiserver.here= (pypiserver-here-dns.pcs) and installs and
+and pypi-browser, it registers =pypiserver.internal= (pypiserver-here-dns.pcs) and installs and
 enables its nginx vhost (pypiserver-wvd.pcs), which proxies to both on loopback.
 
 ** Status: Starting point
@@ -171,8 +171,8 @@ class examples(cs.Cmnd):
         #
 
         cs.examples.menuChapter('=Activation Commands=')
-        cmnd('hereDns', comment=" # pypiserver.here in /etc/hosts")
-        cmnd('webVirtDom', comment=" # pypiserver.here nginx vhost -> pypi-browser and pypiserver")
+        cmnd('hereDns', comment=" # pypiserver.internal in /etc/hosts")
+        cmnd('webVirtDom', comment=" # pypiserver.internal nginx vhost -> pypi-browser and pypiserver")
 
         cs.examples.menuChapter('=Full Update=')
         cmnd('fullUpdate', comment=" # hereDns + webVirtDom")

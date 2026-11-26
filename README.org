@@ -24,7 +24,7 @@ Services.
 A planted pointer leaf (=cbmProc.spcs=, at =sys/cbm/collective/hereWeb/pypiserver/=) subprocess-invokes a
 Capability Bundle Specification (=pypiserver-cbs.pcs=). The CBS declares package installation (sboms), the
 two =systemd= units (=pypiserver= and =pypi-browser=), and the assembly step that makes both reachable on one
-name, =http://pypiserver.here=: pypi-browser at =/=, the index at =/simple/=.
+name, =http://pypiserver.internal=: pypi-browser at =/=, the index at =/simple/=.
 
 Debian packages neither. Both are Python programs, installed at exact pins: pypiserver into BISOS's shared
 venv of adopted software components (=/bisos/venv/py3/asc=), and pypi-browser into an isolated venv of its
@@ -73,7 +73,7 @@ are applied.
 It is for the rawBisos layer: convenient and insecure by design. Securing it is a separate layer.
 
 *As of 2026-10-16 it is materialized on one host* (Debian 13): both units active, a package uploaded with
-twine, installed back with pip and browsed in pypi-browser through =http://pypiserver.here=, =driftCheck=
+twine, installed back with pip and browsed in pypi-browser through =http://pypiserver.internal=, =driftCheck=
 agrees.
 
 * WSGI, ASGI and Their Servers: Why There Are Two Processes Behind nginx
@@ -86,10 +86,10 @@ process calls for each request; the contract between the two is a standard inter
 - *ASGI* --- the asynchronous successor. pypi-browser is an ASGI app (Starlette). Its server here is
   *uvicorn*, the common ASGI server.
 
-nginx cannot run Python; it is the reverse proxy in front of both, as it is for every =.here= service:
+nginx cannot run Python; it is the reverse proxy in front of both, as it is for every =.internal= service:
 
 #+begin_example
-browser / pip / twine --> nginx :80 (pypiserver.here) --+--> waitress  127.0.0.1:24013  pypiserver   (/simple, /packages, POST /)
+browser / pip / twine --> nginx :80 (pypiserver.internal) --+--> waitress  127.0.0.1:24013  pypiserver   (/simple, /packages, POST /)
                                                         +--> uvicorn   127.0.0.1:24014  pypi-browser (everything else)
 #+end_example
 
@@ -174,7 +174,7 @@ Ports are assigned in =bisos.banna= (=tcpPorts.py=), never hardcoded. Both bind 
 |--------------------------------+-------------------------+-------------|
 | pypiserver (waitress)          | =127.0.0.1:24013=         | =pypiserver=  |
 | pypi-browser (uvicorn)         | =127.0.0.1:24014=         | =pypiBrowser= |
-| Both, via nginx                | =http://pypiserver.here= | --- (127.0.22.116) |
+| Both, via nginx                | =http://pypiserver.internal= | --- (127.0.22.116) |
 
 * Installation
 
@@ -204,9 +204,9 @@ pipx install bisos.pypiserver
 
 The following commands are made available:
 
-- =pypiserverAdmin.cs= --- day-to-day admin CS for this host's =pypiserver.here= installation.
+- =pypiserverAdmin.cs= --- day-to-day admin CS for this host's =pypiserver.internal= installation.
 - =quickPypiserver.cs= --- direct-command cheat sheet: pip, twine, curl, the two units.
-- =pypiserver-assemble.cs= --- assembly step: =pypiserver.here= dns entry and nginx vhost.
+- =pypiserver-assemble.cs= --- assembly step: =pypiserver.internal= dns entry and nginx vhost.
 - =cbmProc-pypiserver.spcs= --- planted CBM pointer that materializes the CBS at this host.
 
 The planted =.pcs= files (=pypiserver-cbs.pcs=, the three sboms, the two =-sysd.pcs=, =pypiserver-here-dns.pcs=,
@@ -229,15 +229,15 @@ The =asc= venv must exist first (=pyVenv-asc-sbom.pcs -i sbom_fullUpdate=); the 
 ** Using the Index: pip and twine
 
 pip ignores an index on plain HTTP, other than localhost, unless it is named with =--trusted-host=
-(=PIP_TRUSTED_HOST=): every =.here= is HTTP.
+(=PIP_TRUSTED_HOST=): every =.internal= is HTTP.
 
 #+begin_src bash
-pip install --extra-index-url http://pypiserver.here/simple/ --trusted-host pypiserver.here <package>   # with PyPI
-pip install --index-url http://pypiserver.here/simple/ --trusted-host pypiserver.here <package>         # this index only
-/bisos/pipx/bin/twine upload --repository-url http://pypiserver.here/ -u admin -p pypiserver dist/*
+pip install --extra-index-url http://pypiserver.internal/simple/ --trusted-host pypiserver.internal <package>   # with PyPI
+pip install --index-url http://pypiserver.internal/simple/ --trusted-host pypiserver.internal <package>         # this index only
+/bisos/pipx/bin/twine upload --repository-url http://pypiserver.internal/ -u admin -p pypiserver dist/*
 #+end_src
 
-Browse the index at =http://pypiserver.here/=; a package's page lists its files, and opening one shows what
+Browse the index at =http://pypiserver.internal/=; a package's page lists its files, and opening one shows what
 is inside it.
 
 ** Day-to-Day Admin: =pypiserverAdmin.cs=
@@ -264,8 +264,8 @@ quickPypiserver.cs
 - =py3/bin/pypiserver-sbom.pcs=, =pypiserverUsage-sbom.pcs=, =pypiserverCbs-sbom.pcs= --- the server, usage and CBS sboms via [[https://github.com/bisos-pip/sbom][bisos.sbom]].
 - =py3/bin/pypiserver-sysd.pcs=, =py3/bin/pypi-browser-sysd.pcs= --- the two units.
 - =py3/bin/pypiserver-assemble.cs= --- assembly step (dns + vhost).
-- =py3/bin/pypiserver-here-dns.pcs= --- =.here= fake-domain DNS registration for =pypiserver.here=.
-- =py3/bin/pypiserver-wvd.pcs= --- nginx vhost for =pypiserver.here=: the routing between the two programs.
+- =py3/bin/pypiserver-here-dns.pcs= --- =.internal= fake-domain DNS registration for =pypiserver.internal=.
+- =py3/bin/pypiserver-wvd.pcs= --- nginx vhost for =pypiserver.internal=: the routing between the two programs.
 - =py3/bin/pypiserverAdmin.cs=, =py3/bin/quickPypiserver.cs= --- admin CS and cheat sheet.
 - =py3/tests/verify.sh= --- smoke test of every command and of =pypiserverInfo='s invariants.
 - =py3/setup.py=, =py3/pypiProc.sh= --- PyPI packaging (setup.py is dblock-driven; do not hand-edit).

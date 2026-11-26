@@ -5,13 +5,13 @@
 * Overview and Relevant Pointers
 pypiserver-cbs.pcs
 cbs: Capability Bundle Specification  -- Based on a cba-sysd.cs seed
-ws: An Web Service  --- /Service Component/ --- pypiserver and pypi-browser as pypiserver.here
+ws: An Web Service  --- /Service Component/ --- pypiserver and pypi-browser as pypiserver.internal
 n:  No Data    -- Materialization is purely based on Realm-BPO
 p:  Platform    -- Materialization is based on Platform-BPO (Site-BPO is not used)
 
 The bundle: pypiserverCbs-sbom.pcs, which runs pypiserver-sbom.pcs (account, pypiserver and
 pypi-browser into the shared venv, config) and pypiserverUsage-sbom.pcs (twine); the pypiserver
-and pypi-browser units; and pypiserver-assemble.cs (pypiserver.here dns + nginx vhost).
+and pypi-browser units; and pypiserver-assemble.cs (pypiserver.internal dns + nginx vhost).
 cba_seed takes one sbom, hence pypiserverCbs-sbom.pcs rather than both names here.
 #+end_org """
 

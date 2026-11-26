@@ -42,7 +42,7 @@
 ** +
 ** Overview
 bisos.pypiserver runs a private Python package index on a BISOS host as a hereWeb-collective capability:
-pypiserver (the index, for pip and twine) and pypi-browser (its web UI), both at http://pypiserver.here.
+pypiserver (the index, for pip and twine) and pypi-browser (its web UI), both at http://pypiserver.internal.
 See [[file:../../../../README.org][README.org]] for what is installed where, the routing and the two venvs.
 ** Entry points
 - [[file:../../../bin/pypiserverAdmin.cs][pypiserverAdmin.cs]] --- hostInfo, servicesInfo, indexInfo, driftCheck

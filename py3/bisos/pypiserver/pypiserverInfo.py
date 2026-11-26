@@ -120,7 +120,7 @@ class PypiserverInfo:
     browserEnvFile: pathlib.Path = pathlib.Path("/etc/default/pypi-browser")
 
     listenIp: str = "127.0.0.1"
-    fqdn: str = "pypiserver.here"
+    fqdn: str = bannaTcpPorts.hereFqdn('pypiserver')     # pypiserver.internal
 
     # rawBisos convention: user admin, password the service's name. Insecure by design.
     adminUser: str = "admin"
@@ -185,7 +185,7 @@ class PypiserverInfo:
         """pip arguments to use this index alone.
 
         pip ignores an index on plain HTTP, other than localhost, unless it is named with
-        --trusted-host ("not a trusted or secure host and is being ignored"). Every .here is HTTP.
+        --trusted-host ("not a trusted or secure host and is being ignored"). Every .internal is HTTP.
         """
         return f"--index-url {self.indexUrl} --trusted-host {self.fqdn}"
 

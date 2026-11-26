@@ -66,7 +66,7 @@ cases = [
     ('no fallback to pypi.org',            '--disable-fallback' in envFileContent()),
     ('no --server waitress (invalid)',     '--server' not in envFileContent()),
     ('browser reads the local simple API', f'PYPI_BROWSER_PYPI_URL=http://127.0.0.1:{i.portNu}/simple' in browserEnvFileContent()),
-    ('pip args trust the plain-HTTP host', '--trusted-host pypiserver.here' in i.pipIndexArgs),
+    ('pip args trust the plain-HTTP host', '--trusted-host pypiserver.internal' in i.pipIndexArgs),
     ('rawBisos login admin / pypiserver',  (i.adminUser, i.adminPassword) == ('admin', 'pypiserver')),
     ('scripts parse',                      all(subprocess.run(['bash', '-n'], input=s, text=True).returncode == 0
                                                for s in (pipSetupScript(), browserVenvSetupScript(),
