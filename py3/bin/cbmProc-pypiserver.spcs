@@ -26,4 +26,6 @@ from bisos.capability import cbmProc_seedInfo
 cbmProc_seedInfo.setup(
     capabilityName="pypiserver",
     cbsSpec="/bisos/git/bxRepos/bisos-pip/pypiserver/py3/bin/pypiserver-cbs.pcs",
+    verifyUnits=["pypiserver", "pypi-browser"],
+    verifySpec="pypiserverAdmin.cs -i driftCheck",
 )
